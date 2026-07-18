@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Authorize Application</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Authorization Request</h2>
+
+    <br>
+
+    <p>
+        <strong>{{ client.client_name }}</strong>
+        wants to access your account.
+    </p>
+
+    <br>
+
+    <ul>
+        <li>View your profile</li>
+        <li>Read your email address</li>
+    </ul>
+
+    <br>
+
+    <form method="POST">
+
+        <button type="submit">
+
+            Allow
+
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/profile">
+
+        Cancel
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

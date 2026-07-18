@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2>OAuth2 Server</h2>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+
+<li><a href="/register">Register</a></li>
+
+<li><a href="/login">Login</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+<h2>Login</h2>
+
+<form action="/login" method="POST">
+
+<label>Email</label>
+
+<input type="email" name="email" required>
+
+<label>Password</label>
+
+<input type="password" name="password" required>
+
+<label>
+
+<input type="checkbox" name="remember_me">
+
+Remember Me
+
+</label>
+
+<br><br>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+<br>
+
+<div class="center">
+
+<a href="/forgot-password">
+
+Forgot Password?
+
+</a>
+
+</div>
+
+</div>
+
+<footer>
+
+OAuth2 Authorization Server
+
+</footer>
+
+</body>
+
+</html>

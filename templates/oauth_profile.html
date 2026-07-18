@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>OAuth Client</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>OAuth Login Successful</h2>
+
+    <br>
+
+    <label><b>Access Token</b></label>
+
+    <textarea rows="8" readonly>
+
+{{ token_data.access_token }}
+
+    </textarea>
+
+    <br><br>
+
+    <label><b>Refresh Token</b></label>
+
+    <textarea rows="5" readonly>
+
+{{ token_data.refresh_token }}
+
+    </textarea>
+
+    <br><br>
+
+    <a href="/client/protected">
+
+        <button>
+
+            Call Protected API
+
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

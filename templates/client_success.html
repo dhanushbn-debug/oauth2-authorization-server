@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Client Registered</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>OAuth2 Server</h2>
+
+    <ul>
+
+        <li><a href="/profile">Profile</a></li>
+
+        <li><a href="/logout">Logout</a></li>
+
+    </ul>
+
+</nav>
+
+<div class="container">
+
+    <h2>Client Registered Successfully</h2>
+
+    <br>
+
+    <p>
+
+        <strong>Application Name:</strong>
+
+        {{ client_name }}
+
+    </p>
+
+    <br>
+
+    <label><b>Client ID</b></label>
+
+    <input
+        type="text"
+        id="client_id"
+        value="{{ client_id }}"
+        readonly
+    >
+
+    <button onclick="copyClientID()">
+
+        Copy Client ID
+
+    </button>
+
+    <br><br>
+
+    <label><b>Client Secret</b></label>
+
+    <input
+        type="text"
+        id="client_secret"
+        value="{{ client_secret }}"
+        readonly
+    >
+
+    <button onclick="copyClientSecret()">
+
+        Copy Client Secret
+
+    </button>
+
+    <br><br>
+
+    <p>
+
+        <strong>Redirect URI:</strong>
+
+        {{ redirect_uri }}
+
+    </p>
+
+    <br>
+
+    <p style="color:red;">
+
+        Save these credentials safely.
+
+    </p>
+
+    <br>
+
+    <a href="/authorize?client_id={{ client_id }}&redirect_uri={{ redirect_uri }}">
+
+        <button>
+
+            Start Authorization
+
+        </button>
+
+    </a>
+
+</div>
+
+<script>
+
+function copyClientID(){
+
+    navigator.clipboard.writeText(
+        document.getElementById("client_id").value
+    );
+
+    alert("Client ID Copied!");
+
+}
+
+function copyClientSecret(){
+
+    navigator.clipboard.writeText(
+        document.getElementById("client_secret").value
+    );
+
+    alert("Client Secret Copied!");
+
+}
+
+</script>
+
+</body>
+
+</html>
